@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170b1c">
+<title>A Beautiful Moment</title>
+<style>
+:root{--pink:#ff78b7;--soft:#ffd9eb;--bg:#100914}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 20% 15%,#572044 0,transparent 34%),radial-gradient(circle at 85% 80%,#34205c 0,transparent 35%),linear-gradient(145deg,#100914,#211026 55%,#0d0a18);overflow-x:hidden}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 18px;position:relative;isolation:isolate}
+.glow{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(75px);opacity:.22;z-index:-1;background:#ff55a5;left:-90px;top:20%}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.04em;text-align:center;font-size:clamp(2rem,8vw,3.5rem);margin:0 0 9px;animation:rise 1.2s both}
+.subtitle{color:#f4cfe1;text-align:center;letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;margin:0 0 28px;animation:rise 1.5s both}
+.frame{width:min(82vw,360px);padding:9px;border:1px solid #ffc2df99;border-radius:190px 190px 28px 28px;background:linear-gradient(145deg,#ffffff25,#ffffff08);box-shadow:0 0 35px #ff78b744,0 24px 70px #0009;animation:photoIn 1.7s cubic-bezier(.2,.8,.2,1) both;position:relative}
+.frame:before{content:"";position:absolute;inset:-8px;border:1px solid #ff9acb44;border-radius:195px 195px 34px 34px;animation:pulse 3s infinite}
+.photo{display:block;width:100%;height:auto;max-height:65vh;object-fit:cover;border-radius:180px 180px 20px 20px}
+.note{margin:24px 0 18px;color:#f8deeb;text-align:center;font-family:Georgia,serif;font-size:1.15rem;animation:rise 2s both}
+.music{display:flex;align-items:center;gap:12px;padding:12px 15px;border:1px solid #ffb7d755;background:#ffffff10;border-radius:18px;backdrop-filter:blur(12px);width:min(92vw,360px)}
+.disc{width:42px;height:42px;flex:none;border-radius:50%;background:conic-gradient(#ff7eb8,#ffe0ed,#a46bff,#ff7eb8);display:grid;place-items:center;color:#241022;font-size:19px}
+.music-info{min-width:0;flex:1}.music-info strong{display:block;font-size:.9rem}.music-info small{color:#e7bfd3}
+button{border:0;border-radius:999px;background:linear-gradient(120deg,#ff8cc2,#e6a9ff);color:#281326;font-weight:700;padding:10px 15px;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.video-wrap{width:min(92vw,360px);aspect-ratio:16/9;margin-top:12px;border:1px solid #ffb7d755;border-radius:16px;overflow:hidden;box-shadow:0 12px 35px #0007}
+.video-wrap iframe{width:100%;height:100%;border:0}
+.hint{max-width:340px;text-align:center;color:#c9aec2;font-size:.72rem;line-height:1.5;margin:12px 0 0}
+.particle{position:fixed;bottom:-30px;color:#ff9bc9;opacity:0;pointer-events:none;animation:floatUp linear infinite;z-index:-1}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes photoIn{from{opacity:0;transform:translateY(35px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.025);opacity:1}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.65}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main>
+  <h1>A Beautiful Moment</h1>
+  <p class="subtitle">A little memory, kept with care</p>
+  <div class="frame"><img class="photo" src="photo.jpg" alt="The photo shared for this page"></div>
+  <p class="note">Some moments deserve their own little place.</p>
+  <section class="music" aria-label="Music player">
+    <div class="disc" aria-hidden="true">♫</div>
+    <div class="music-info"><strong>Your selected song</strong><small>Play it here on the page</small></div>
+  </section>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/LUgpPmj6nR8?rel=0"
+      title="YouTube music player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  <p class="hint">Tap Play in the YouTube player to start the music. Internet is required.</p>
+</main>
+<script>
+for(let i=0;i<17;i++){
+  const p=document.createElement("span");p.className="particle";p.textContent=["✦","♡","·"][i%3];
+  p.style.left=(Math.random()*100)+"vw";p.style.animationDuration=(9+Math.random()*10)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";p.style.fontSize=(12+Math.random()*17)+"px";document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
